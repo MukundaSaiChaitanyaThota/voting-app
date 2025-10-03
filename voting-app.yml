@@ -15,7 +15,7 @@ variables:
   dockerRegistryServiceConnection: '485f6b6f-39f7-4cbc-b510-353f85b36282'
   imageRepository: 'votingapp'
   containerRegistry: 'cicdcontainerregistry.azurecr.io'
-  dockerfilePath: '$(Build.SourcesDirectory)/voting/Dockerfile'
+  dockerfilePath: '$(Build.SourcesDirectory)/vote/Dockerfile'
   tag: '$(Build.BuildId)'
 
 pool:

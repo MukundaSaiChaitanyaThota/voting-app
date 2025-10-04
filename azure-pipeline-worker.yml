@@ -28,6 +28,13 @@ stages:
   - job: Build
     displayName: Docker buildx multi-platform
     steps:
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: 'Azure subscription 1(3c633a6a-fb82-42a0-a418-2f05a0244499)'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: 'az acr login --name cicdcontainerregistry'
+        
     - script: |
         echo "== Checking Dockerfile =="
         cat $(dockerfilePath) || echo "Dockerfile not found!"

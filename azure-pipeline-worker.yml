@@ -38,8 +38,8 @@ stages:
         echo "Building and pushing multi-platform image..."
         docker buildx build \
           --platform linux/amd64,linux/arm64,linux/arm/v7 \
-          --file $(Build.SourcesDirectory)/worker/Dockerfile \
-          --tag cicdcontainerregistry.azurecr.io/workerapp:$(tag) \
+          --file $(dockerfilePath) \
+          --tag $(tag) \
           --push \
           $(Build.SourcesDirectory)/worker
       displayName: 'Build and push multi-platform Docker image'

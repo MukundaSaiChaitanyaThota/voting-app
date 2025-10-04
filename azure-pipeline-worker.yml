@@ -34,7 +34,7 @@ stages:
 
         echo "== Checking build context directory =="
         ls -la $(Build.SourcesDirectory)/worker || echo "worker directory missing!"
-        displayName: 'Debug build paths'
+      displayName: 'Debug build paths'
 
     - script: |
         echo "Setting up Docker buildx..."

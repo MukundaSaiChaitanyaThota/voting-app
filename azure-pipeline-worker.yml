@@ -6,6 +6,7 @@ trigger:
   paths:
     include:
       - worker/*
+      - azure-pipeline-worker.yml
 
 resources:
 - repo: self
@@ -13,27 +14,32 @@ resources:
 variables:
   # Container registry service connection established during pipeline creation
   dockerRegistryServiceConnection: '2d6f55e4-a7f0-4356-81fc-1a6befa0531c'
-  imageRepository: 'votingapp'
+  imageRepository: 'workerapp'
   containerRegistry: 'cicdcontainerregistry.azurecr.io'
-  dockerfilePath: '$(Build.SourcesDirectory)/result/Dockerfile'
+  dockerfilePath: '$(Build.SourcesDirectory)/worker/Dockerfile'
   tag: '$(Build.BuildId)'
 
 pool: 'azureagent'
 
 stages:
 - stage: Build
-  displayName: Build and push stage
+  displayName: Build and push multi-platform image
   jobs:
   - job: Build
-    displayName: Build
+    displayName: Docker buildx multi-platform
     steps:
-    - task: Docker@2
-      displayName: Build and push an image to container registry
-      inputs:
-        containerRegistry: '$(dockerRegistryServiceConnection)'
-        repository: '$(imageRepository)'
-        command: 'buildAndPush'
-        Dockerfile: 'worker/Dockerfile'
-        tags: '$(tag)'
-        arguments: >
-          --platform=linux/amd64
+    - script: |
+        echo "Setting up Docker buildx..."
+        docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+
+        docker buildx create --use --name builder
+        docker buildx inspect builder --bootstrap
+
+        echo "Building and pushing multi-platform image..."
+        docker buildx build \
+          --platform linux/amd64,linux/arm64,linux/arm/v7 \
+          --file $(Build.SourcesDirectory)/worker/Dockerfile \
+          --tag cicdcontainerregistry.azurecr.io/workerapp:$(tag) \
+          --push \
+          $(Build.SourcesDirectory)/worker
+      displayName: 'Build and push multi-platform Docker image'

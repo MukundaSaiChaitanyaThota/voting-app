@@ -6,6 +6,7 @@ trigger:
   paths:
     include: 
       - vote/*
+      - voting-app.yml
 
 resources:
 - repo: self
@@ -60,4 +61,4 @@ stages:
     - task: ShellScript@2
       inputs:
         scriptPath: 'scripts/updateK8sManifests.sh'
-        args: 'vote $imageRepository $tag'
+        args: 'vote $(imageRepository) $(tag)'

@@ -20,5 +20,6 @@ spec:
         ports:
         - containerPort: 80
           name: vote
-      ImagePullSecrets:
-        name: acr-secret      
+      imagePullSecrets:
+      - name: acr-secret
+     

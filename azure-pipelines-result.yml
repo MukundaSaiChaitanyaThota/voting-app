@@ -13,7 +13,7 @@ resources:
 
 variables:
   # Container registry service connection established during pipeline creation
-  dockerRegistryServiceConnection: 'cf01d253-81d4-41be-8c64-e4f4dd919b65'
+  dockerRegistryServiceConnection: '97f2160c-116f-4a70-8cfd-42bda496ed23'
   imageRepository: 'resultapp'
   containerRegistry: 'cicdcontainerregistry.azurecr.io'
   dockerfilePath: '$(Build.SourcesDirectory)/result/Dockerfile'

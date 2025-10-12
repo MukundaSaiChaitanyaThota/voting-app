@@ -63,3 +63,14 @@ The voting application only accepts one vote per client browser. It does not reg
 This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
 example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
 deal with them in Docker at a basic level.
+
+
+# Command to create ACR ImagePullSecret
+
+```
+kubectl create secret docker-registry acr-secret \
+    --namespace default \
+    --docker-server=cicdcontainerregistry.azurecr.io \
+    --docker-username=cicdcontainerregistry \
+    --docker-password=gJBhs/Z0aV4kKWLw6xgVmpxNhw3NQxoubeNbqNgiTa+ACRDChbJk
+```
